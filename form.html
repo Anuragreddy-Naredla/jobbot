@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Job profile</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f5;color:#17212b;font:15px system-ui,sans-serif}
+main{max-width:420px;margin:auto;padding:16px}h1{font-size:20px;margin:4px 0}p{margin:4px 0 12px;color:#667}
+fieldset{border:0;background:#fff;border-radius:12px;padding:4px 14px 14px;margin:0 0 12px}legend{float:left;width:100%;padding:10px 0 0;font-weight:600;color:#2481cc}
+label{display:block;clear:both;padding-top:12px;font-size:13px;font-weight:600}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #ccd3da;border-radius:8px;font:inherit;background:#fff;color:inherit}
+small{display:block;margin-top:4px;font-weight:400;color:#778}button{width:100%;padding:14px;border:0;border-radius:10px;background:#2481cc;color:#fff;font:600 16px system-ui}
+#done{display:none;margin-top:10px;text-align:center;color:#176b32}</style></head><body><main>
+<h1>Your job profile</h1><p>Fill this in and tap Save.</p><form id="f">
+<fieldset><legend>Job you want</legend>
+<label>Roles<input name="role" type="text" placeholder="AI engineer, python developer" required><small>Separate with commas</small></label>
+<label>Locations<input name="location" type="text" placeholder="Hyderabad, Bengaluru" required></label>
+<label>Experience (years)<input name="experience" type="number" placeholder="3" required></label>
+<label>Expected CTC (LPA)<input name="ctc" type="number" placeholder="12" required></label>
+<label>Notice period<select name="notice"><option>Immediate</option><option>15 days</option><option selected>30 days</option><option>60 days</option><option>90 days</option></select></label>
+<label>Company careers links<textarea name="companies" rows="3" placeholder="One link per line, or leave empty for the default list"></textarea><small>Greenhouse, Lever or Ashby links</small></label>
+</fieldset><fieldset><legend>Your details</legend>
+<label>First name<input name="first" type="text" placeholder="Anurag" required></label>
+<label>Last name<input name="last" type="text" placeholder="Reddy" required></label>
+<label>Email<input name="email" type="email" placeholder="you@example.com" required></label>
+<label>Phone<input name="phone" type="tel" placeholder="+91 98765 43210" required></label>
+</fieldset><button>Save</button><p id="done"></p></form></main><script>
+const note = document.getElementById("done");
+document.getElementById("f").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = JSON.stringify(Object.fromEntries(new FormData(event.target)));
+  const app = window.Telegram && window.Telegram.WebApp;
+  if (!app || app.platform === "unknown") {
+    note.textContent = "Open this form from the button in your Telegram bot.";
+  } else if (new TextEncoder().encode(data).length > 4096) {
+    note.textContent = "Too long. Add fewer company links.";
+  } else {
+    app.sendData(data);
+  }
+});
+</script></body></html>

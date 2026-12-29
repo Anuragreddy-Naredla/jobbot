@@ -1,0 +1,5 @@
+.venv/
+resumes
+jobs.db 
+.env
+__pycache__/
